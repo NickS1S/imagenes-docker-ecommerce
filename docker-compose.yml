@@ -52,7 +52,7 @@ services:
         container_name: prod-cartgo-go
         build:
             context: https://raw.githubusercontent.com/nmarsollier/cartgo/master/Dockerfile.prod
-        environment:
+        ports:
             - '3003:3003'
         image: prod-cartgo-go
         depends_on:
@@ -77,9 +77,9 @@ services:
         image: prod-api-cli
         stdin_open: true
         depends_on:
-            - "prod-order-java"
-            - "prod-cart-node"
-            - "prod-catalog-java"
+            #- "prod-order-java"
+            #- "prod-cart-node"
+            #- "prod-catalog-java"
             - "prod-image-go"
             - "prod-auth-go"
 
